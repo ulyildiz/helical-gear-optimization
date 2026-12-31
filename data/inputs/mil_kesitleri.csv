@@ -1,0 +1,32 @@
+mil,kesit,x_cad,x,d,D,r_max,tork,r_kaynak,aciklama,K_t,K_ts,kisit
+cikis,omuz 30-45 (x 307.5),307.5,24,30,45,,0,"2 mm: tasarım kararı (23.12.2026). D rulmanı IKO iğne+kafes takımıdır (iç bilezik yok), SKF r_a burada uygulanmaz; SH Bölüm 7-4 tipik r/d 0.02-0.06","D rulmanı yanındaki omuz; 1. viteste S12 göbeğinin (x 421.5-443.5) önünde, tork yok",,,
+cikis,omuz 45-55 (x 337.5),337.5,54,45,55,,0,2 mm: tasarım kararı (23.12.2026); SH Bölüm 7-4 tipik r/d 0.02-0.06 aralığında,"S12 göbeğinin önünde, tork yok",,,
+cikis,omuz 55-60 (x 417.5),417.5,134,55,60,,0,2 mm: tasarım kararı (23.12.2026); SH Bölüm 7-4 tipik r/d 0.02-0.06 aralığında,"S12 göbeğinin 4 mm önünde, 1. viteste tork yok",,,
+cikis,M1 orta (düz),482.5,x_M1,60,,,1,omuz yok,"M1 altında CAD'de omuz yok (düz Ø60): çentik yok, K_f = K_fs = 1",,,
+cikis,flanş ön yüzü 60-78 (x 502),502,218.5,60,78,2.5,1,"CAD STEP (SNZ-202_Ana_Mil, 23.12.2026): kavis r2.5",Ø78 flanş (M1 dayanağı),,,
+cikis,flanş arka yüzü 60-78 (x 512),512,228.5,60,78,2.7,1,"CAD STEP (SNZ-202_Ana_Mil, 23.12.2026): kavis r2.7",Ø78 flanş arkası,,,
+cikis,W65 kama çıkışı (x 526.5),526.5,243,60,64.6,1,1,"CAD STEP (SNZ-202_Ana_Mil, 23.12.2026): kavis r1",D = kama diş üstü (üst sınır),,,
+cikis,omuz 60-50 rulman C (x 575.5),575.5,292,50,60,,1,"CAD STEP (SNZ-202_Ana_Mil, 23.12.2026): kavis r2; SKF r_a en çok 2 mm","Rulman C (6310) dayanma omzu; Ø61-62 yaka mile işlenmedi, ayrı ara halka SNZ-504",,,
+cikis,omuz 50-48 (x 605.5),605.5,322,48,50,,1,2 mm: tasarım kararı (23.12.2026); SH Bölüm 7-4 tipik r/d 0.02-0.06 aralığında,"Rulman C arkası; rulman açıklığı dışında, eğilme yok",,,
+cikis,omuz 48-42 (x 640.5),640.5,357,42,48,,1,"CAD STEP (SNZ-202_Ana_Mil, 23.12.2026): kavis r2",Çıkış ucu; yalnız burulma,,,
+cikis,omuz 42-33.87 (x 690),690,406.5,33.87,42,3.4,1,"3.4 mm: CAD listesi çizim ölçüsü; d/10 = 33.87/10 = 3.387 (SH Örnek 7-2 kabulü, Tablo 7-1 iyi yuvarlatılmış r/d = 0.1); 2 mm ile n_y = 1.36 < 1.5, 33 adayın hepsi için gereken r >= 3.35 mm (adaya göre 3.09-3.34); montaj STEP: bu yüze oturan parça yok",Çıkış ucu; yalnız burulma,,,
+cikis,S12 ön segman kanalı (x 421.5),421.5,138,57,59.6,0.215,0,"CAD'de köşe yarıçapı yok (r = 0); VARSAYIM r = a/10 (Shigley s. 365); K_t Şekil A-15-16, K_ts Şekil A-15-17","a = 2.15, t = 1.3 (a/t 1.65, r/t 0.165); kanal kamalı bölgede, düz mil grafiği yaklaşık",4.44,2.72,0
+cikis,S12 arka segman kanalı (x 445.65),445.65,162.15,57,59.6,0.215,1,"CAD'de köşe yarıçapı yok (r = 0); VARSAYIM r = a/10 (Shigley s. 365); K_t Şekil A-15-16, K_ts Şekil A-15-17","a = 2.15, t = 1.3 (a/t 1.65, r/t 0.165); kanal kamalı bölgede, düz mil grafiği yaklaşık",4.44,2.72,0
+cikis,S12 kama dibi arka uç (x 446; K doğrulanmadı),446,162.5,55.4,,,1,"Kama için grafik yok: K = 1 yazıldı, izin verilen K_max okunur","CAD STEP (SNZ-202_Ana_Mil, 23.12.2026): DIN 5480 W60x2x28 kama dibi",1,1,0
+cikis,"W65 kama girişi (x 515.5; grafik dışı, n en çok bu)",515.5,232,60,64.6,0.6,1,"CAD STEP (SNZ-202_Ana_Mil, 23.12.2026): kavis r0.6; r/d 0.010 grafik dışı, K_t ve K_ts r/d = 0.015'ten (alt sınır)",Gerçek n bundan küçük,2.51,1.75,0
+cikis,M5 segman kanalı (x 636.35),636.35,352.85,45.5,48,0.185,1,"CAD'de köşe yarıçapı yok (r = 0); VARSAYIM r = a/10 (Shigley s. 365); K_t Şekil A-15-16, K_ts Şekil A-15-17","a = 1.85, t = 1.25 (a/t 1.48, r/t 0.148); yalnız burulma",4.63,2.84,0
+cikis,çıkış kaması dibi (x 745; K doğrulanmadı),745,461.5,31.38,,,1,"Kama için grafik yok: K = 1 yazıldı, izin verilen K_max okunur","CAD STEP (SNZ-202_Ana_Mil, 23.12.2026): kama dibi Ø31.38",1,1,0
+ara,omuz 35-45 rulman B (x 261.375),261.375,11.375,35,45,,0,SKF r_a en çok 2 mm (rulman dayanma omzu),"Rulman B konisi dayanma omzu; zB'nin önünde, tork yok",,,
+ara,zB ön yüzü (x 267.5),267.5,17.5,45,135.909,,0,2 mm: tasarım kararı (23.12.2026); SH Bölüm 7-4 tipik r/d 0.02-0.06 aralığında,D = zB diş üstü çapı (STEP; üst sınır); tork zB'den arkaya akar,,,
+ara,zB arka yüzü (x 299.5),299.5,49.5,60,135.909,,1,2 mm: tasarım kararı (23.12.2026); SH Bölüm 7-4 tipik r/d 0.02-0.06 aralığında,D = zB diş üstü çapı (STEP; üst sınır),,,
+ara,dişli ön yüzü (x 345.5),345.5,95.5,60,123.169,,1,2 mm: tasarım kararı (23.12.2026); SH Bölüm 7-4 tipik r/d 0.02-0.06 aralığında,D = diş üstü çapı (STEP; üst sınır),,,
+ara,dişli arka yüzü (x 374.5),374.5,124.5,60,123.169,1.5,1,"1.5 mm: yer sınırı (374.5 ile 377.5 arasında 3 mm Ø60 var, iki tane 2 mm sığmaz); CAD listesi, 23.12.2026: mil hesabı çizilecek tasarıma göre",D = diş üstü çapı (STEP; üst sınır),,,
+ara,dişli ön yüzü (x 377.5),377.5,127.5,60,101.073,1.5,1,"1.5 mm: yer sınırı (374.5 ile 377.5 arasında 3 mm Ø60 var, iki tane 2 mm sığmaz); CAD listesi, 23.12.2026: mil hesabı çizilecek tasarıma göre",D = diş üstü çapı (STEP; üst sınır),,,
+ara,dişli arka yüzü (x 409.5),409.5,159.5,60,101.073,,1,2 mm: tasarım kararı (23.12.2026); SH Bölüm 7-4 tipik r/d 0.02-0.06 aralığında,D = diş üstü çapı (STEP; üst sınır),,,
+ara,C1 ön yüzü,482.5-b/2,x_C1-b/2,60,C1kok,,1,2 mm: tasarım kararı (23.12.2026); SH Bölüm 7-4 tipik r/d 0.02-0.06 aralığında,"zB tarafındaki yüz; D = adayın C1 diş dibi çapı d_P - 2.5 m_n (ISO 53, h_f = 1.25 m_n); moment çentiğin yerinde (x_C1 - b/2; Shigley Örnek 7-2 gibi)",,,
+ara,C1 arka yüzü,482.5+b/2,x_C1+b/2,60,C1kok,,0,2 mm: tasarım kararı (23.12.2026); SH Bölüm 7-4 tipik r/d 0.02-0.06 aralığında,"A tarafındaki yüz; aynı D; 1. viteste tork C1 içinde biter, arkada tork yok",,,
+ara,omuz 60-56 (x 531.5),531.5,281.5,56,60,,0,2 mm: tasarım kararı (23.12.2026); SH Bölüm 7-4 tipik r/d 0.02-0.06 aralığında,C1'in arkası; 1. viteste tork yok,,,
+ara,dişli ön yüzü (x 539.5),539.5,289.5,56,78.531,,0,2 mm: tasarım kararı (23.12.2026); SH Bölüm 7-4 tipik r/d 0.02-0.06 aralığında,D = diş üstü çapı (STEP; üst sınır),,,
+ara,dişli arka yüzü (x 575.5),575.5,325.5,56,78.531,1.5,0,"1.5 mm: yer sınırı (sonraki basamağa 1.875 mm var); CAD listesi, 23.12.2026: mil hesabı çizilecek tasarıma göre",D = diş üstü çapı (STEP; üst sınır),,,
+ara,omuz 56-50 (x 577.375),577.375,327.375,50,56,1.5,0,"CAD STEP (SNZ-203_Ara_Mil, 23.12.2026): kavis r1.5",Rulman A yanı,,,
+ara,omuz 50-40 rulman A (x 579.375),579.375,329.375,40,50,,0,SKF r_a en çok 2 mm (rulman dayanma omzu),Rulman A konisi dayanma omzu,,,

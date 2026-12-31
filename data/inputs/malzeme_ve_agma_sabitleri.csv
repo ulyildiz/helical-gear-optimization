@@ -1,0 +1,25 @@
+sembol,deger,birim,aciklama,tur,durum,kaynak
+S_t,517,MPa,"Eğilme dayanım sayısı S_t (AISI 9310, sementasyonlu, 58-64 HRC, AGMA Grade 3)",girdi,KESIN,"INT Tablo 3.1, SH Tablo 14-3"
+S_c,1896,MPa,Temas dayanım sayısı S_c,girdi,KESIN,"INT Tablo 3.1, SH Tablo 14-6"
+E,207000,MPa,Elastisite modülü,girdi,KESIN,INT Tablo 3.1
+nu,0.3,-,Poisson oranı ν,girdi,KESIN,INT Tablo 3.1
+rho,7850,kg/m3,"Yoğunluk ρ. 7850: interim Bölüm 3.3'teki 7.9 kg pitch-cylinder kütlesiyle uyumlu (kod 7.882 kg; 7.9 için rho 7818–7918); Shigley Tablo A-5 7800 (karbon çeliği) ve 7750 (nikel çeliği) verir ama raporun 7.9 kg'ını tutmaz; AISI 9310 için web kaynakları 7.85–7.86 g/cm3. Kütle rho ile orantılı, sıralama değişmez",girdi,KESIN,INT 3.3 (7.9 kg); Takım kararı 21.12.2026
+K_o,1,-,Aşırı yük faktörü; göreli ölçütte düz referansla aynı (Takım kararı 21.12.2026),girdi,KESIN,INT Tablo 3.2
+Q_v,11,-,Kalite sayısı (taşlanmış diş); K_v hesabında kullanılır,girdi,KESIN,INT Tablo 3.2
+N_L,10000000,cycles,"Tasarım ömrü, yük çevrim sayısı; göreli ölçütte düz referansla aynı (Takım kararı 21.12.2026). Y_N ve Z_N kodda bu değerden hesaplanır (10^7 için tam 1)",girdi,KESIN,INT 3.1.3
+Y_Z,1,-,Güvenilirlik faktörü (%99),girdi,KESIN,"INT Tablo 3.3, SH Tablo 14-10"
+Y_theta,1,-,Sıcaklık faktörü Y_θ (< 120 °C),girdi,KESIN,INT Tablo 3.2
+Z_R,1,-,Yüzey durumu faktörü,girdi,KESIN,INT Tablo 3.2
+Z_W,1,-,Sertlik oranı faktörü (iki dişli aynı); yalnız dişlinin S_H'sine girer,girdi,KESIN,INT Tablo 3.2
+K_B,1,-,Jant kalınlığı faktörü (m_B ≥ 1.2 şartıyla),girdi,KESIN,"INT Tablo 3.2, SH Es.14-40"
+C_mc,1,-,Yük dağılımı: taçsız diş düzeltmesi,girdi,KESIN,INT 3.4
+C_pm,1.1,-,Yük dağılımı: pinyon açıklık ortasından kaçık,girdi,KESIN,INT Tablo 3.2
+C_e,1,-,Yük dağılımı: montaj ayarı düzeltmesi,girdi,KESIN,INT Tablo 3.2
+K_s_sanal,0,-,"K_s anahtarı: 0 = gerçek diş sayısı (Shigley Örnek 14-5), 1 = sanal diş sayısı N'",girdi,KESIN,SH Ornek 14-5
+J_uzat,1,-,"J anahtarı: 1 = 20 dişten küçük dişlide J′ eğrisi 1/N'de uzatılır, 0 = o aday için J yok (tablo dışı). 1 KESIN: Shigley Örnek 14-5 de 17 dişli pinyon için Şekil 14-7'yi 20 dişin altına uzatıyor; kodun uzatması 17 diş ve ψ = 30° için 0.445 verir, kitap 0.45. 19 dişte J′ 20 dişin değerinden yaklaşık %1.2–1.4 düşük; en hafif aday 3.5 19/39'da b = 33'ün değişmesi için J'nin yaklaşık %5 düşük çıkması gerekir. 0 olursa üç uygun aday düşer, en hafif aday 3 23/47 5.376 kg olur (+%6.8) (21.12.2026, çalışma kopyasında denendi) Güncel (23.12.2026): m_F ≥ 2 ile seçilen aday 3 21/43 (N_P = 21, uzatma gerekmiyor); J_uzat = 0 ile 22/35 uygun, en hafif aday aynı.",girdi,KESIN,SH Ornek 14-5; Takım kararı 21.12.2026
+J_olcek,1,-,"J çarpanı, duyarlılık için (dişli profili farkı); 1 = tablo değeri aynen. 1 KESIN = düzeltme uygulanmaz; başka bir sayı için dayanak yok. Şekil 14-7'nin takım profili (yükseklik 2.355 mn, uç yarıçapı 0.4276 mn) CAD'deki ISO 53 A profilinden farklı, etkisi ölçülmedi (AGMA 908-B89 ya da gerçek profille J hesabı gerekir). J ±%5 değişirse en hafif kütle 4.921–5.151 kg (21.12.2026, çalışma kopyasında denendi)",girdi,KESIN,Takım kararı 21.12.2026 (düzeltme yok)
+J_carpan_es,1,-,"J çarpanı anahtarı: 1 = Şekil 14-8 çarpanı EŞ dişlinin diş sayısıyla, 0 = kendi diş sayısıyla (Örnek 14-5 çözümü). 1 KESIN: Şekil 14-8 yazısı eş elemanın diş sayısını söylüyor; Örnek 14-5 çarpanları (0.94 ve 0.98) dişlinin kendi diş sayısıyla alıyor (kitapta şekil ile örnek çelişiyor; AGMA 908 ile doğrulanmadı). 0 alınca en hafif aday aynı (3.5 19/39, b = 33, 5.035 kg), uygun aday 31 yerine 32 (21.12.2026, çalışma kopyasında denendi) Güncel (23.12.2026): m_F ≥ 2 ile en hafif aday 3 21/43; J_carpan_es = 0 ile aynı kalıyor, uygun aday 25/35.",girdi,KESIN,SH Sekil 14-8; Takım kararı 21.12.2026
+C_ma_A,0.0675,-,"C_ma = A + B·F + C·F² ; F = b/25.4 [in]; hassas, kapalı ünite. Shigley Tablo 14-9 inç tabanlı, SI değil",girdi,KESIN,SH Tablo 14-9
+C_ma_B,0.0128,1/in,C_ma = A + B·F + C·F² ; F = b/25.4 [in]. Katsayı inç tabanlı (SI değil),girdi,KESIN,SH Tablo 14-9
+C_ma_C,-9.26e-05,1/in2,C_ma = A + B·F + C·F² ; F = b/25.4 [in]. Katsayı inç tabanlı (SI değil),girdi,KESIN,SH Tablo 14-9
+Z_E,191,sqrt(MPa),"Elastik katsayı, çelik-çelik",girdi,KESIN,"INT Tablo 3.2, SH Tablo 14-8"

@@ -1,0 +1,45 @@
+sembol,deger,birim,aciklama,tur,durum,kaynak
+S_ut,1030,MPa,Mil malzemesi AISI 9310 çekirdek çekme dayanımı S_ut,girdi,KESIN,INT 3.5
+S_y,765,MPa,Mil akma dayanımı S_y,girdi,KESIN,INT 3.5
+S_e_prime,515,MPa,Döner kiriş yorulma sınırı S_e',girdi,KESIN,INT 3.5
+k_a,0.876,-,Marin yüzey faktörü (taşlanmış),girdi,KESIN,INT 3.5
+k_b,0.8,-,Marin boyut faktörü,girdi,KESIN,INT 3.5
+k_c,1,-,Marin yük faktörü,girdi,KESIN,INT 3.5
+k_d,1,-,Marin sıcaklık faktörü,girdi,KESIN,INT 3.5
+k_e,0.814,-,Marin güvenilirlik faktörü (%99),girdi,KESIN,INT 3.5
+S_e,294,MPa,Düzeltilmiş yorulma sınırı S_e = k_a k_b k_c k_d k_e S_e' (interim 3 basamağa yuvarlamış; kod çarpımla ±%0.1 karşılaştırır),turetilen,TURETILEN,INT 3.5
+K_f,1.7,-,"Yalnız interim kıyas satırında kullanılır (Tablo 3.9 ve 3.10: n_f 1.91 / 1.82). Shigley Tablo 7-1 ilk tahmini (iyi yuvarlatılmış omuz, r/d = 0.1); tablo uyarısı: gerçek ölçüler belli olunca kullanılmaz. Kısıt modeli K_f değerini kesit başına hesaplar (mil_kesitleri.csv, stress_concentration.py, Takım kararı 22.12.2026)",girdi,KESIN,"INT 3.5, SH Tablo 7-1"
+K_fs,1.5,-,Yalnız interim kıyas satırında kullanılır (K_f satırına bakınız). Kısıt modeli kesit başına hesaplar,girdi,KESIN,"INT 3.5, SH Tablo 7-1"
+r_omuz,2,mm,"Omuz kavis yarıçapının üst sınırı; her kesitte r = min(r_omuz, h), h = (D-d)/2. CAD milleri keskin köşeli (STEP: torus yüzeyi yok), bu yüzden tasarım önerisi: rulman omuzlarında SKF r_a en çok 2 mm; diğer omuzlarda aynı değer (tasarım kararı, 23.12.2026; CAD'e henüz işlenmedi). Shigley Bölüm 7-4: tipik r/d 0.02-0.06. İstisnalar (mil_kesitleri.csv r_max): x = 690 omzu 3.4 mm; ara mil x = 374.5, 377.5 ve 575.5 omuzlarında yer sınırı 1.5 mm",girdi,KESIN,SKF r_a; SH Bölüm 7-4
+L_cs,342,mm,Ara mil (countershaft) rulman açıklığı B-A,girdi,KESIN,INT Tablo 3.8
+x_zB,33.5,mm,Ara milde z_B (N_B dişlisi) orta düzleminin B rulmanından uzaklığı,girdi,KESIN,CAD
+x_C1,232.5,mm,Ara milde C1'in B rulmanından uzaklığı (A'dan 109.5),girdi,KESIN,INT Tablo 3.8
+d_cs,60,mm,Ara mil dişli oturma çapı (C1 kesiti),girdi,KESIN,INT Tablo 3.8
+L_os,308.5,mm,Çıkış (ana) mil rulman açıklığı D-C,girdi,KESIN,INT Tablo 3.8
+x_M1,199,mm,Çıkış milinde M1'in D rulmanından uzaklığı (C'den 109.5),girdi,KESIN,INT Tablo 3.8
+d_os,60,mm,Çıkış mili dişli oturma çapı (M1 kesiti),girdi,KESIN,INT Tablo 3.8
+rot_dir,-1,-,"Dönüş yönü işareti s: +1 = C1 girişten bakışta saat yönü (interim Bölüm 3.3, yanlış), -1 = saat yönünün tersi (gerçek: LS3 önden bakışta saat yönünde döner, ara mil ters yönde). Takım kararı 23.12.2026: gerçek motor dönüşü esas; GM birincil kaynağı okunmadı. rot_both = 0: hesap yalnız bu yönle",girdi,KESIN,Takım kararı 23.12.2026
+rot_both,0,-,"1 = iki dönüş yönü de hesaplanır, en kötüsü alınır; 0 = yalnız rot_dir. 0: Takım kararı 23.12.2026 (yalnız gerçek motor yönü). İki yönün kötüsüyle de uygun aday 33/35 ve en hafif aday aynıydı; ters yük (motor freni) artık hesapta yok Güncel (23.12.2026; m_F ≥ 2, aday 3 21/43): rot_both = 1 ile de 24/35 uygun ve en hafif aday aynı.",girdi,KESIN,Takım kararı 23.12.2026
+L_D,10000000,rev,Rulman tasarım ömrü L10 (devir),girdi,KESIN,INT 3.6
+L_R,1000000,rev,"Katalog taban ömrü (ISO 281, %90 güvenilirlik)",girdi,KESIN,INT 3.6
+a_roller,3.3333333333333335,-,"Ömür üssü, makaralı rulman (10/3)",girdi,KESIN,INT 3.6
+a_ball,3,-,"Ömür üssü, bilyalı rulman",girdi,KESIN,INT 3.6
+K_taper_A,1.60,-,"A (30308, Y = 1.7) konik makaralı rulmanın K katsayısı (Shigley 11-18 ile 11-20; her rulman kendi K'sini kullanır). K ≈ 0.94·Y: SKF'nin F_i = 0.5 F_r / Y ifadesi Shigley 11-18'e eşitlenerek türetildi, katalog değeri değildir. Takım kararı 23.12.2026; önceden iki rulman için tek K = 1.79",girdi,KESIN,SKF ürün sayfası Y (21.12.2026); SH Böl. 11-9; Takım kararı 23.12.2026
+K_taper_B,1.79,-,"B (30307, Y = 1.9) konik makaralı rulmanın K katsayısı: 0.94·1.9 = 1.79. Türetim ve kaynak K_taper_A satırındaki gibi",girdi,KESIN,SKF ürün sayfası Y (21.12.2026); SH Böl. 11-9; Takım kararı 23.12.2026
+X_C,0.56,-,"6310 (C) eşdeğer yük, radyal yük katsayısı X2 (yalnız Y_C_tablo = 0 iken kullanılır)",girdi,PASIF,Takım kararı 21.12.2026: Y_C_tablo = 1 iken kodda kullanılmıyor; yedek yol (Y_C_tablo = 0) için tutuluyor
+Y_C,1.5,-,"6310 (C) eşdeğer yük, eksenel yük katsayısı Y2 (yalnız Y_C_tablo = 0 iken kullanılır; Y_C_tablo = 1'de Fa/C0'a göre Tablo 11-1'den okunur)",girdi,PASIF,Takım kararı 21.12.2026: Y_C_tablo = 1 iken kodda kullanılmıyor; yedek yol (Y_C_tablo = 0) için tutuluyor
+C_A,106000,N,"A: 30308 konik makaralı 40x90x25.25, katalog dinamik yük sayısı C10 (SKF Explorer, takımın seçimi 20.12.2026; resmî SKF ürün sayfasından teyit edildi 21.12.2026: C = 106 kN; dağıtıcıdaki 85.8 kN '30308 J2/Q' koduna aitti)",girdi,KESIN,"SKF ürün sayfası (skf.com/tr, 21.12.2026)"
+C_B,88900,N,"B: 30307 konik makaralı 35x80x22.75, katalog dinamik yük sayısı C10 (SKF Explorer, takımın seçimi 20.12.2026; resmî SKF ürün sayfasından teyit edildi 21.12.2026: C = 88.9 kN)",girdi,KESIN,"SKF ürün sayfası (skf.com/tr, 21.12.2026)"
+C_C,65000,N,"C: 6310 bilyalı 50x110x27, katalog dinamik yük sayısı C10 (SKF Explorer, takımın seçimi 20.12.2026; resmî SKF ürün sayfasından teyit edildi 21.12.2026: C = 65 kN, C0 = 38 kN)",girdi,KESIN,"SKF ürün sayfası (skf.com/tr, 21.12.2026)"
+C_D,23300,N,"D: IKO KT 303620 iğne+kafes takımı 30x36x20 (halkasız), katalog dinamik yük sayısı C (takımın seçimi 20.12.2026; IKO'nun kendi PDF'inden doğrulandı 20.12.2026; C yalnız yuvarlanma yüzeyleri 58-64 HRC ise geçerli)",girdi,KESIN,IKO cat5508.pdf sayfa C12 (https://www.ikont.co.jp/global_data/download/pdf_catalog/cat5508.pdf)
+C0_A,95000,N,"A: 30308 konik makaralı, katalog statik yük sayısı C0 (SKF Explorer, takımın seçimi 20.12.2026; resmî SKF ürün sayfasından teyit edildi 21.12.2026: C0 = 95 kN). Statik kontrolde kullanılır (s0 = C0 / P0, sınır s0_min_A)",girdi,KESIN,"SKF ürün sayfası (skf.com/tr, 21.12.2026)"
+C0_B,73500,N,"B: 30307 konik makaralı, katalog statik yük sayısı C0 (SKF Explorer, takımın seçimi 20.12.2026; resmî SKF ürün sayfasından teyit edildi 21.12.2026: C0 = 73.5 kN). Statik kontrolde kullanılır (s0 = C0 / P0, sınır s0_min_B)",girdi,KESIN,"SKF ürün sayfası (skf.com/tr, 21.12.2026)"
+C0_C,38000,N,"C: 6310 bilyalı, katalog statik yük sayısı C0 (SKF Explorer, takımın seçimi 20.12.2026; resmî SKF ürün sayfasından teyit edildi 21.12.2026: C0 = 38 kN). Fa/C0 ile Tablo 11-1'den e ve Y2 okunur (Y_C_tablo = 1)",girdi,KESIN,"SKF ürün sayfası (skf.com/tr, 21.12.2026)"
+C0_D,36500,N,"D: IKO KT 303620 iğne+kafes takımı 30x36x20 (halkasız), katalog statik yük sayısı C0 (takımın seçimi 20.12.2026; IKO'nun kendi PDF'inden doğrulandı 20.12.2026; C0 yalnız yuvarlanma yüzeyleri 58-64 HRC ise geçerli)",girdi,KESIN,IKO cat5508.pdf sayfa C12 (https://www.ikont.co.jp/global_data/download/pdf_catalog/cat5508.pdf)
+V_C,1,-,"Dönme faktörü V, 6310 (C): iç halka mille döner, dış halka gövdede sabit (Shigley Eq. 11-12; dış halka dönerse 1.2)",girdi,KESIN,SH Böl. 11-6
+Y_C_tablo,1,-,C rulmanının eşdeğer yükü: 1 = X ve Y Fa/C0'a göre Shigley Tablo 11-1'den okunur (C0_C ve V_C ile); 0 = X_C ve Y_C (geçici sabitler) kullanılır,girdi,KESIN,Takım kararı 20.12.2026
+X0_taper,0.5,-,"Statik eşdeğer yük, tek sıra konik makaralı (A, B): P0 = X0 Fr + Y0 Fa, radyal yük katsayısı X0; P0 < Fr ise P0 = Fr",girdi,KESIN,"Koyo (JTEKT) Ball & Roller Bearings katalog catbs004en_b.pdf, tek sıra konik makaralı için P0r = 0.5 Fr + Y0 Fa, P0r < Fr ise P0r = Fr (doğrudan okundu); ISO 76"
+Y0_A,0.9,-,"A: 30308 statik eksenel yük katsayısı Y0 (SKF katalog, Y = 1.7 ve Y0 = 0.9; teyit edildi 20.12.2026)",girdi,KESIN,"SKF katalog, teyit 20.12.2026; çapraz kontrol: Koyo (JTEKT) catbs004en_b.pdf 30308JR Y1 = 1.74, Y0 = 0.96 (doğrudan okundu); SKF ürün sayfası 21.12.2026 (Y0 = 0.9, Y = 1.7, e = 0.35)"
+Y0_B,1.1,-,"B: 30307 statik eksenel yük katsayısı Y0 (SKF katalog, Y = 1.9 ve Y0 = 1.1; teyit edildi 20.12.2026)",girdi,KESIN,"SKF katalog, teyit 20.12.2026; çapraz kontrol: Koyo (JTEKT) catbs004en_b.pdf 30307JR-1 Y1 = 1.90, Y0 = 1.05 (doğrudan okundu); SKF ürün sayfası 21.12.2026 (Y0 = 1.1, Y = 1.9, e = 0.31)"
+X0_C,0.6,-,"Statik eşdeğer yük, tek sıra sabit bilyalı (C, 6310): P0 = X0 Fr + Y0 Fa, radyal yük katsayısı X0; P0 < Fr ise P0 = Fr",girdi,KESIN,"Koyo (JTEKT) Ball & Roller Bearings katalog catbs004en_b.pdf, tek sıra sabit bilyalı için P0r = 0.6 Fr + 0.5 Fa, P0r < Fr ise P0r = Fr (doğrudan okundu); ISO 76"
+Y0_C,0.5,-,"Statik eşdeğer yük, tek sıra sabit bilyalı (C, 6310): eksenel yük katsayısı Y0",girdi,KESIN,"Koyo (JTEKT) Ball & Roller Bearings katalog catbs004en_b.pdf, tek sıra sabit bilyalı için P0r = 0.6 Fr + 0.5 Fa, P0r < Fr ise P0r = Fr (doğrudan okundu); ISO 76"

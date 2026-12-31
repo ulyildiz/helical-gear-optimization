@@ -1,0 +1,23 @@
+sembol,deger,birim,aciklama,tur,durum,kaynak
+S_F_P_min,1,-,Pinyon eğilme emniyet katsayısı alt sınırı S_F,girdi,KESIN,Takım kararı
+S_F_G_min,1.11,-,"Dişli eğilme emniyet katsayısı alt sınırı S_F (birincil hedef ≥ 1.0, ikincil hedef ≥ 1.11)",girdi,KESIN,Takım kararı 19.12.2026
+S_H_min,1.17,-,"Pitting (temas) emniyet katsayısı alt sınırı S_H, pinyon ve dişli ayrı ayrı",girdi,KESIN,Takım kararı
+n_s_min,1,-,"Diş dibi statik emniyet katsayısı n_s = S_y / sigma alt sınırı, pinyon ve dişli (nominal tasarım torku T_P, şok yok; n_s = akmaya kadar T_P'nin katı; sigma Eq. 14-15, S_F ile aynı K katsayıları, K_o = 1; S_y = 9310 çekirdek akması)",girdi,KESIN,Takım kararı 23.12.2026
+m_F_min,2,-,Yüz temas oranı alt sınırı: m_F ≥ m_F_min. Takım kararı 23.12.2026: 2 (Shigley s.745: Şekil 14-7 ve 14-8 m_F ≥ 2 için verilmiş); önceki değer 1,girdi,KESIN,Takım kararı 23.12.2026
+m_tot_min,1.68,-,Toplam temas oranı: m_c + m_F bu değerden büyük olmalı (kesin >),girdi,KESIN,INT Tablo 3.12
+psi_min,5,deg,Helis açısı alt sınırı ψ,girdi,KESIN,Takım kararı 19.12.2026
+psi_max,35,deg,Helis açısı üst sınırı ψ,girdi,KESIN,Takım kararı 19.12.2026
+b_max,54,mm,"Diş genişliği üst sınırı b (düz referanstan geniş olmasın; gövde sabit). 54 = düz referansın b'si; gövdede bu genişlikten fazla yer olup olmadığı kontrol edilmedi. b_max 45 olursa 17/35, 80 olursa 33/35 aday uygun; en hafif aday ikisinde de aynı (3.5 19/39, b = 33, 5.035 kg): sınır yalnız uygun aday sayısını ve geniş adayları etkiler (21.12.2026, çalışma kopyasında denendi; sayılar eski K_f = 1,7 ve m_F_min = 1 ile) Güncel (23.12.2026; m_F ≥ 2, aday 3 21/43): b_max 45 ile 9/35, 80 ile 32/35 aday uygun; en hafif aday aynı (b = 37).",girdi,KESIN,Takım kararı 21.12.2026 (düz referansın b'si)
+N_v_min,17,-,"Pinyon sanal diş sayısı alt sınırı: N'_P = N_P/cos³ψ ≥ N_v_min. N_v_min = 17: dayanağı var, ama yalnız bir yaklaşım. Shigley Eş. 13-13'e göre 20° basınç açısında diş dibi oyulması (interference) olmadan kesilebilen en küçük pinyon diş sayısı, karşı dişli sonsuz büyükken (kremayer, yani freze ve şekillendirme) yaklaşık 17.1, yani 18 diş. Oran 4 olan bir çift için Eş. 13-11 aynı şeyi 15.4, yani 16 diş verir (kitabın kendi örneği). Mevcut aday kümesinde en küçük sanal diş sayısı 19.0 (4 mm 18/37); N_v_min 16–18 arasında 35 aday ve en hafif aday aynı (21.12.2026, çalışma kopyasında denendi)",girdi,KESIN,SH Eş. 13-11 ve 13-13; Takım kararı 21.12.2026
+m_n_list,2;2.25;2.5;2.75;3;3.5;4,mm,Standart normal modül listesi (değerler ; ile ayrılmış),girdi,KESIN,Takım kararı
+N_P_min,12,-,Tarama aralığı: pinyon diş sayısı alt sınırı,girdi,KESIN,Takım kararı 21.12.2026 (N_P 3–200 ve N_G 3–400 dişe açılınca sonuç aynı; çalışma kopyasında denendi)
+N_P_max,80,-,Tarama aralığı: pinyon diş sayısı üst sınırı,girdi,KESIN,Takım kararı 21.12.2026 (N_P 3–200 ve N_G 3–400 dişe açılınca sonuç aynı; çalışma kopyasında denendi)
+N_G_min,20,-,Tarama aralığı: dişli diş sayısı alt sınırı,girdi,KESIN,Takım kararı 21.12.2026 (N_P 3–200 ve N_G 3–400 dişe açılınca sonuç aynı; çalışma kopyasında denendi)
+N_G_max,180,-,Tarama aralığı: dişli diş sayısı üst sınırı,girdi,KESIN,Takım kararı 21.12.2026 (N_P 3–200 ve N_G 3–400 dişe açılınca sonuç aynı; çalışma kopyasında denendi)
+b_step,1,mm,"Diş genişliği b bu adımın katına yukarı yuvarlanır (takımın 'tam mm' kuralı). Takım kararı 21.12.2026: 1 mm. Etki testi (K_taper 1.79): 0.5 mm → en hafif aday 3.5 19/39, b = 32.5, 4.977 kg (−%1.2); 2 mm → b = 34, 5.151 kg (+%2.3); 5 mm → 22/35 uygun, b = 35, 5.267 kg; uygun aday sayısı 0.5, 1 ve 2 mm için 31/35 (sayılar eski K_f = 1,7 ve m_F_min = 1 ile) Güncel (23.12.2026; m_F ≥ 2, aday 3 21/43): 0.5 mm ile en hafif aday ve b aynı; 2 mm ile b = 38 (5.612 kg); 5 mm ile 15/35 uygun, en hafif 2.75 24/49 (b = 40, 5.838 kg).",girdi,KESIN,Takım kararı 21.12.2026
+n_y_min,1.5,-,Mil akma emniyet katsayısı n_y alt sınırı (bütün mil kesitleri; dönüş yönü: rot_both / rot_dir satırları),girdi,KESIN,INT Tablo 3.12
+n_f_min,1.5,-,Mil yorulma emniyet katsayısı n_f (DE-Goodman) alt sınırı,girdi,KESIN,INT Tablo 3.12
+s0_min_A,4,-,Rulman A (30308) statik emniyet katsayısı alt sınırı s0 = C0 / P0 (kalıcı şekil değiştirme / brinelleme),girdi,KESIN,"Takım kararı 20.12.2026 (uyumlu kaynak: JTEKT Tablo 5-10, 24.12.2026)"
+s0_min_B,4,-,Rulman B (30307) statik emniyet katsayısı alt sınırı s0 = C0 / P0,girdi,KESIN,"Takım kararı 20.12.2026 (uyumlu kaynak: JTEKT Tablo 5-10, 24.12.2026)"
+s0_min_C,2,-,Rulman C (6310) statik emniyet katsayısı alt sınırı s0 = C0 / P0,girdi,KESIN,"Takım kararı 20.12.2026 (uyumlu kaynak: JTEKT Tablo 5-10, 24.12.2026)"
+s0_min_D,3,-,Rulman D (IKO KT 303620 pilot iğneli) statik emniyet katsayısı alt sınırı s0 = C0 / P0,girdi,KESIN,"Takım kararı 20.12.2026 (uyumlu kaynak: JTEKT Tablo 5-10, 24.12.2026)"

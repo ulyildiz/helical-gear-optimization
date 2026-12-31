@@ -1,0 +1,24 @@
+sembol,deger,birim,aciklama,tur,durum,kaynak
+C,112,mm,"Eksen mesafesi (C1-M1), C = (d_P + d_G)/2",girdi,KESIN,INT Tablo 1.1
+m_G_tot,2.87,-,Toplam 1. vites oranı hedefi = (N_B/N_A)(N_G/N_P); Shigley m_G = N_G/N_P gösterimiyle çarpım,girdi,KESIN,INT Tablo 1.1
+m_G_tot_tol,0.01,-,Orandaki izin verilen bağıl sapma (±%1): |m_G/m_G_tot − 1| ≤ m_G_tot_tol,girdi,KESIN,Takım kararı
+phi_n,20,deg,Normal basınç açısı φ_n,girdi,KESIN,INT 3.3
+x,0,-,Profil kaydırma katsayısı (Shigley'de sembolü yok),girdi,KESIN,Takım kararı
+T_e,576.2,N·m,Motor tepe torku (LS3),girdi,KESIN,INT 3.2
+n_e,4600,rev/min,Kalkış motor devri,girdi,KESIN,INT Tablo 2.1
+N_A,32,-,Giriş mili dişlisi diş sayısı,girdi,KESIN,INT
+N_B,45,-,Ara mil tahrik dişlisi diş sayısı,girdi,KESIN,INT
+m_n_A,2.5,mm,Giriş çifti normal modülü m_n,girdi,KESIN,CAD
+b_A,32,mm,Giriş çifti diş genişliği b (bilgi; optimizasyonda kullanılmıyor),girdi,KESIN,CAD
+T_P,810.2812500000001,N·m,C1'e gelen tasarım torku = T_e·N_B/N_A (W_t hesabında ×1000 ile N·mm yapılır),turetilen,TURETILEN,INT 3.2
+n_P,3271.1111111111113,rev/min,C1 devri = n_e·N_A/N_B,turetilen,TURETILEN,INT 3.2
+psi_A,30.753519808104105,deg,Giriş çifti helis açısı ψ = acos(m_n_A·(N_A+N_B)/(2C)),turetilen,TURETILEN,CAD
+m_ref,3.0684931506849313,mm,Düz referans (Design 2) modülü m = 224/73; yalnız doğrulama ve karşılaştırma,referans,KESIN,INT Tablo 3.6
+N_P_ref,24,-,Düz referans pinyon diş sayısı,referans,KESIN,INT Tablo 3.6
+N_G_ref,49,-,Düz referans dişli diş sayısı,referans,KESIN,INT Tablo 3.6
+b_ref,54,mm,Düz referans diş genişliği b,referans,KESIN,INT Tablo 3.6
+Y_J_P_ref,0.35,-,Düz referans pinyon geometri faktörü (Y_J)_P,referans,KESIN,"INT 3.4, SH Sekil 14-6"
+Y_J_G_ref,0.4,-,Düz referans dişli geometri faktörü (Y_J)_G,referans,KESIN,"INT 3.4, SH Sekil 14-6"
+d_M1_bore,66,mm,M1 iç deliği (iğneli rulman 60x66x40); kütlede M1'den düşülür,girdi,KESIN,INT Tablo 3.8
+d_M1_hub,96,mm,M1 göbek dış çapı (CAD'de çıkıntı çapı); b < b_M1_hub_min ise kütleye göbek eklenir,girdi,KESIN,Takım kararı 21.12.2026; SNZ-303_M1.STEP'te (13.12.2026) 96 mm silindir var
+b_M1_hub_min,40,mm,M1 göbeği bundan dar olmaz (iğneli rulman); b < b_M1_hub_min ise göbek kütleye eklenir,girdi,KESIN,İğneli rulman genişliği (60x66x40)
